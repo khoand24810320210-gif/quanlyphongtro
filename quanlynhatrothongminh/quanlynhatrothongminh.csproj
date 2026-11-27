@@ -47,17 +47,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BLL\KhuTroBLL.cs" />
+    <Compile Include="BLL\NguoiThueBLL.cs" />
     <Compile Include="BLL\PhongTroBLL.cs" />
     <Compile Include="DAL\DBConnection.cs" />
     <Compile Include="DAL\KhuTroDAL.cs" />
+    <Compile Include="DAL\NguoiThueDAL.cs" />
     <Compile Include="DAL\PhongTroDAL.cs" />
     <Compile Include="DTO\KhuTroDTO.cs" />
+    <Compile Include="DTO\NguoiThueDTO.cs" />
     <Compile Include="DTO\PhongTroDTO.cs" />
     <Compile Include="GUI\frmKhuTro.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="GUI\frmKhuTro.Designer.cs">
       <DependentUpon>frmKhuTro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\frmNguoiThue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmNguoiThue.Designer.cs">
+      <DependentUpon>frmNguoiThue.cs</DependentUpon>
     </Compile>
     <Compile Include="GUI\frmPhongTro.cs">
       <SubType>Form</SubType>

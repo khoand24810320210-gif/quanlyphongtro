@@ -16,7 +16,7 @@ namespace quanlynhatrothongminh
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new GUI.frmPhongTro());
+            Application.Run(new GUI.frmNguoiThue());
         }
     }
 }
