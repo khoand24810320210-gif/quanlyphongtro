@@ -7,46 +7,31 @@ namespace quanlynhatrothongminh.DAL
 {
     public class HopDongDAL
     {
-        public DataTable GetAll()
+        public DataTable GetAll(string trangThai, string tuKhoa)
         {
             DataTable dt = new DataTable();
             using (SqlConnection conn = DBConnection.GetConnection())
             {
-                string query = @"SELECT hd.MaHopDong, hd.MaPhong, p.TenPhong, k.TenKhuTro,
-                                        hd.MaNguoiThue, nt.HoTen AS TenNguoiThue, nt.SoDienThoai,
-                                        hd.NgayBatDau, hd.NgayKetThuc, hd.TienCoc, 
-                                        hd.GiaThueThoaThuan, hd.TrangThai
-                                 FROM HopDong hd
-                                 INNER JOIN PhongTro p ON hd.MaPhong = p.MaPhong
-                                 INNER JOIN KhuTro k ON p.MaKhuTro = k.MaKhuTro
-                                 INNER JOIN NguoiThue nt ON hd.MaNguoiThue = nt.MaNguoiThue";
-                SqlDataAdapter da = new SqlDataAdapter(query, conn);
-                da.Fill(dt);
-            }
-            return dt;
-        }
-
-        public DataTable Search(string keyword, string trangThai)
-        {
-            DataTable dt = new DataTable();
-            using (SqlConnection conn = DBConnection.GetConnection())
-            {
-                string query = @"SELECT hd.MaHopDong, hd.MaPhong, p.TenPhong, k.TenKhuTro,
-                                        hd.MaNguoiThue, nt.HoTen AS TenNguoiThue, nt.SoDienThoai,
-                                        hd.NgayBatDau, hd.NgayKetThuc, hd.TienCoc, 
-                                        hd.GiaThueThoaThuan, hd.TrangThai
+                string query = @"SELECT hd.MaHopDong, hd.MaPhong, hd.MaNguoiThue,
+                                        p.TenPhong, k.TenKhuTro, nt.HoTen AS TenNguoiThue, nt.SoDienThoai,
+                                        hd.NgayBatDau, hd.NgayKetThuc, hd.TienCoc, hd.GiaThueThoaThuan, hd.TrangThai
                                  FROM HopDong hd
                                  INNER JOIN PhongTro p ON hd.MaPhong = p.MaPhong
                                  INNER JOIN KhuTro k ON p.MaKhuTro = k.MaKhuTro
                                  INNER JOIN NguoiThue nt ON hd.MaNguoiThue = nt.MaNguoiThue
-                                 WHERE (p.TenPhong LIKE @kw OR nt.HoTen LIKE @kw OR nt.SoDienThoai LIKE @kw)";
+                                 WHERE 1=1";
+
                 if (!string.IsNullOrEmpty(trangThai) && trangThai != "Tất cả")
-                    query += " AND hd.TrangThai = @tt";
+                    query += " AND hd.TrangThai = @TrangThai";
+
+                if (!string.IsNullOrEmpty(tuKhoa))
+                    query += " AND (p.TenPhong LIKE @TuKhoa OR nt.HoTen LIKE @TuKhoa OR nt.SoDienThoai LIKE @TuKhoa)";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@kw", "%" + keyword + "%");
                 if (!string.IsNullOrEmpty(trangThai) && trangThai != "Tất cả")
-                    cmd.Parameters.AddWithValue("@tt", trangThai);
+                    cmd.Parameters.AddWithValue("@TrangThai", trangThai);
+                if (!string.IsNullOrEmpty(tuKhoa))
+                    cmd.Parameters.AddWithValue("@TuKhoa", "%" + tuKhoa + "%");
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 da.Fill(dt);
@@ -59,8 +44,8 @@ namespace quanlynhatrothongminh.DAL
             DataTable dt = new DataTable();
             using (SqlConnection conn = DBConnection.GetConnection())
             {
-                string query = @"SELECT p.MaPhong, (k.TenKhuTro + ' - ' + p.TenPhong) AS HienThiPhong, p.GiaThue 
-                                 FROM PhongTro p 
+                string query = @"SELECT p.MaPhong, (k.TenKhuTro + ' - ' + p.TenPhong) AS HienThiPhong, p.GiaThue
+                                 FROM PhongTro p
                                  INNER JOIN KhuTro k ON p.MaKhuTro = k.MaKhuTro
                                  WHERE p.TrangThai = N'Trong'";
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
@@ -69,14 +54,12 @@ namespace quanlynhatrothongminh.DAL
             return dt;
         }
 
-        public DataTable GetNguoiThueChuaCoPhong()
+        public DataTable GetNguoiThue()
         {
             DataTable dt = new DataTable();
             using (SqlConnection conn = DBConnection.GetConnection())
             {
-                string query = @"SELECT MaNguoiThue, (HoTen + ' - ' + SoDienThoai) AS HienThiKhach 
-                                 FROM NguoiThue 
-                                 WHERE MaPhong IS NULL";
+                string query = "SELECT MaNguoiThue, (HoTen + ' - ' + SoDienThoai) AS HienThiNguoiThue FROM NguoiThue";
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
                 da.Fill(dt);
             }
@@ -91,31 +74,21 @@ namespace quanlynhatrothongminh.DAL
                 SqlTransaction tran = conn.BeginTransaction();
                 try
                 {
-                    // 1. Thêm hợp đồng
-                    string q1 = @"INSERT INTO HopDong (MaPhong, MaNguoiThue, NgayBatDau, NgayKetThuc, TienCoc, GiaThueThoaThuan, TrangThai)
-                                  VALUES (@MaPhong, @MaNguoiThue, @NgayBD, @NgayKT, @TienCoc, @GiaThue, N'DangHieuLuc')";
-                    SqlCommand cmd1 = new SqlCommand(q1, conn, tran);
+                    string qInsert = @"INSERT INTO HopDong (MaPhong, MaNguoiThue, NgayBatDau, NgayKetThuc, TienCoc, GiaThueThoaThuan, TrangThai)
+                                       VALUES (@MaPhong, @MaNT, @NgayBD, @NgayKT, @TienCoc, @GiaThue, N'DangHieuLuc')";
+                    SqlCommand cmd1 = new SqlCommand(qInsert, conn, tran);
                     cmd1.Parameters.AddWithValue("@MaPhong", hd.MaPhong);
-                    cmd1.Parameters.AddWithValue("@MaNguoiThue", hd.MaNguoiThue);
-                    cmd1.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau.Date);
-                    cmd1.Parameters.AddWithValue("@NgayKT", hd.NgayKetThuc.Date);
+                    cmd1.Parameters.AddWithValue("@MaNT", hd.MaNguoiThue);
+                    cmd1.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau);
+                    cmd1.Parameters.AddWithValue("@NgayKT", hd.NgayKetThuc);
                     cmd1.Parameters.AddWithValue("@TienCoc", hd.TienCoc);
                     cmd1.Parameters.AddWithValue("@GiaThue", hd.GiaThueThoaThuan);
                     cmd1.ExecuteNonQuery();
 
-                    // 2. Cập nhật trạng thái phòng sang DangThue
-                    string q2 = "UPDATE PhongTro SET TrangThai = N'DangThue' WHERE MaPhong = @MaPhong";
-                    SqlCommand cmd2 = new SqlCommand(q2, conn, tran);
+                    string qUpdatePhong = "UPDATE PhongTro SET TrangThai = N'DangThue' WHERE MaPhong = @MaPhong";
+                    SqlCommand cmd2 = new SqlCommand(qUpdatePhong, conn, tran);
                     cmd2.Parameters.AddWithValue("@MaPhong", hd.MaPhong);
                     cmd2.ExecuteNonQuery();
-
-                    // 3. Gắn MaPhong và ngày vào ở cho NguoiThue
-                    string q3 = "UPDATE NguoiThue SET MaPhong = @MaPhong, NgayVaoO = @NgayBD, TrangThai = N'DangO' WHERE MaNguoiThue = @MaNguoiThue";
-                    SqlCommand cmd3 = new SqlCommand(q3, conn, tran);
-                    cmd3.Parameters.AddWithValue("@MaPhong", hd.MaPhong);
-                    cmd3.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau.Date);
-                    cmd3.Parameters.AddWithValue("@MaNguoiThue", hd.MaNguoiThue);
-                    cmd3.ExecuteNonQuery();
 
                     tran.Commit();
                     return true;
@@ -133,13 +106,12 @@ namespace quanlynhatrothongminh.DAL
             using (SqlConnection conn = DBConnection.GetConnection())
             {
                 string query = @"UPDATE HopDong 
-                                 SET NgayBatDau = @NgayBD, NgayKetThuc = @NgayKT, 
-                                     TienCoc = @TienCoc, GiaThueThoaThuan = @GiaThue
+                                 SET NgayBatDau = @NgayBD, NgayKetThuc = @NgayKT, TienCoc = @TienCoc, GiaThueThoaThuan = @GiaThue
                                  WHERE MaHopDong = @MaHD";
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@MaHD", hd.MaHopDong);
-                cmd.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau.Date);
-                cmd.Parameters.AddWithValue("@NgayKT", hd.NgayKetThuc.Date);
+                cmd.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau);
+                cmd.Parameters.AddWithValue("@NgayKT", hd.NgayKetThuc);
                 cmd.Parameters.AddWithValue("@TienCoc", hd.TienCoc);
                 cmd.Parameters.AddWithValue("@GiaThue", hd.GiaThueThoaThuan);
                 conn.Open();
@@ -147,7 +119,7 @@ namespace quanlynhatrothongminh.DAL
             }
         }
 
-        public bool ThanhLyHopDong(int maHopDong, int maPhong, int maNguoiThue)
+        public bool ThanhLy(int maHopDong, int maPhong)
         {
             using (SqlConnection conn = DBConnection.GetConnection())
             {
@@ -155,23 +127,15 @@ namespace quanlynhatrothongminh.DAL
                 SqlTransaction tran = conn.BeginTransaction();
                 try
                 {
-                    // 1. Đổi trạng thái hợp đồng thành DaThanhLy
-                    string q1 = "UPDATE HopDong SET TrangThai = N'DaThanhLy', NgayKetThuc = GETDATE() WHERE MaHopDong = @MaHD";
-                    SqlCommand cmd1 = new SqlCommand(q1, conn, tran);
+                    string qHD = "UPDATE HopDong SET TrangThai = N'DaThanhLy', NgayKetThuc = GETDATE() WHERE MaHopDong = @MaHD";
+                    SqlCommand cmd1 = new SqlCommand(qHD, conn, tran);
                     cmd1.Parameters.AddWithValue("@MaHD", maHopDong);
                     cmd1.ExecuteNonQuery();
 
-                    // 2. Trả phòng về trạng thái Trong
-                    string q2 = "UPDATE PhongTro SET TrangThai = N'Trong' WHERE MaPhong = @MaPhong";
-                    SqlCommand cmd2 = new SqlCommand(q2, conn, tran);
+                    string qPhong = "UPDATE PhongTro SET TrangThai = N'Trong' WHERE MaPhong = @MaPhong";
+                    SqlCommand cmd2 = new SqlCommand(qPhong, conn, tran);
                     cmd2.Parameters.AddWithValue("@MaPhong", maPhong);
                     cmd2.ExecuteNonQuery();
-
-                    // 3. Cập nhật khách thuê thành DaTraPhong và gỡ khỏi phòng
-                    string q3 = "UPDATE NguoiThue SET MaPhong = NULL, TrangThai = N'DaTraPhong' WHERE MaNguoiThue = @MaNguoiThue";
-                    SqlCommand cmd3 = new SqlCommand(q3, conn, tran);
-                    cmd3.Parameters.AddWithValue("@MaNguoiThue", maNguoiThue);
-                    cmd3.ExecuteNonQuery();
 
                     tran.Commit();
                     return true;
@@ -184,15 +148,35 @@ namespace quanlynhatrothongminh.DAL
             }
         }
 
-        public bool Delete(int maHopDong)
+        public bool Delete(int maHopDong, int maPhong, string trangThai)
         {
             using (SqlConnection conn = DBConnection.GetConnection())
             {
-                string query = "DELETE FROM HopDong WHERE MaHopDong = @MaHD";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@MaHD", maHopDong);
                 conn.Open();
-                return cmd.ExecuteNonQuery() > 0;
+                SqlTransaction tran = conn.BeginTransaction();
+                try
+                {
+                    string qDel = "DELETE FROM HopDong WHERE MaHopDong = @MaHD";
+                    SqlCommand cmd1 = new SqlCommand(qDel, conn, tran);
+                    cmd1.Parameters.AddWithValue("@MaHD", maHopDong);
+                    cmd1.ExecuteNonQuery();
+
+                    if (trangThai == "DangHieuLuc")
+                    {
+                        string qPhong = "UPDATE PhongTro SET TrangThai = N'Trong' WHERE MaPhong = @MaPhong";
+                        SqlCommand cmd2 = new SqlCommand(qPhong, conn, tran);
+                        cmd2.Parameters.AddWithValue("@MaPhong", maPhong);
+                        cmd2.ExecuteNonQuery();
+                    }
+
+                    tran.Commit();
+                    return true;
+                }
+                catch
+                {
+                    tran.Rollback();
+                    return false;
+                }
             }
         }
     }

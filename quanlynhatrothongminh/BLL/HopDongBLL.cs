@@ -8,43 +8,35 @@ namespace quanlynhatrothongminh.BLL
     {
         private HopDongDAL dal = new HopDongDAL();
 
-        public DataTable GetAll() => dal.GetAll();
-        public DataTable Search(string keyword, string trangThai) => dal.Search(keyword, trangThai);
+        public DataTable GetAll(string trangThai, string tuKhoa) => dal.GetAll(trangThai, tuKhoa);
         public DataTable GetPhongTrong() => dal.GetPhongTrong();
-        public DataTable GetNguoiThueChuaCoPhong() => dal.GetNguoiThueChuaCoPhong();
+        public DataTable GetNguoiThue() => dal.GetNguoiThue();
 
         public string Insert(HopDongDTO hd)
         {
-            if (hd.MaPhong <= 0) return "Vui lòng chọn phòng trọ còn trống!";
+            if (hd.MaPhong <= 0) return "Vui lòng chọn phòng trống!";
             if (hd.MaNguoiThue <= 0) return "Vui lòng chọn người thuê!";
-            if (hd.NgayKetThuc <= hd.NgayBatDau) return "Ngày kết thúc phải lớn hơn ngày bắt đầu!";
-            if (hd.TienCoc < 0 || hd.GiaThueThoaThuan <= 0) return "Tiền cọc và giá thuê phải hợp lệ!";
-
-            return dal.Insert(hd) ? "OK" : "Lỗi khi tạo hợp đồng thuê phòng!";
+            if (hd.NgayKetThuc <= hd.NgayBatDau) return "Ngày kết thúc phải sau ngày bắt đầu!";
+            if (hd.TienCoc < 0 || hd.GiaThueThoaThuan <= 0) return "Tiền cọc và giá thuê không hợp lệ!";
+            return dal.Insert(hd) ? "OK" : "Lỗi khi lập hợp đồng!";
         }
 
         public string Update(HopDongDTO hd)
         {
-            if (hd.NgayKetThuc <= hd.NgayBatDau) return "Ngày kết thúc phải lớn hơn ngày bắt đầu!";
-            if (hd.TienCoc < 0 || hd.GiaThueThoaThuan <= 0) return "Tiền cọc và giá thuê phải hợp lệ!";
-
+            if (hd.NgayKetThuc <= hd.NgayBatDau) return "Ngày kết thúc phải sau ngày bắt đầu!";
+            if (hd.TienCoc < 0 || hd.GiaThueThoaThuan <= 0) return "Tiền cọc và giá thuê không hợp lệ!";
             return dal.Update(hd) ? "OK" : "Lỗi khi cập nhật hợp đồng!";
         }
 
-        public string ThanhLy(int maHopDong, int maPhong, int maNguoiThue, string trangThaiHienTai)
+        public string ThanhLy(int maHopDong, int maPhong, string trangThai)
         {
-            if (trangThaiHienTai == "DaThanhLy")
-                return "Hợp đồng này đã được thanh lý trước đó!";
-
-            return dal.ThanhLyHopDong(maHopDong, maPhong, maNguoiThue) ? "OK" : "Lỗi khi thanh lý hợp đồng!";
+            if (trangThai != "DangHieuLuc") return "Chỉ thanh lý được hợp đồng đang hiệu lực!";
+            return dal.ThanhLy(maHopDong, maPhong) ? "OK" : "Lỗi khi thanh lý hợp đồng!";
         }
 
-        public string Delete(int maHopDong, string trangThai)
+        public string Delete(int maHopDong, int maPhong, string trangThai)
         {
-            if (trangThai == "DangHieuLuc")
-                return "Không thể xóa hợp đồng đang hiệu lực! Hãy bấm 'Thanh lý' trước.";
-
-            return dal.Delete(maHopDong) ? "OK" : "Không thể xóa hợp đồng (có thể đã phát sinh hóa đơn)!";
+            return dal.Delete(maHopDong, maPhong, trangThai) ? "OK" : "Không thể xóa hợp đồng (có thể đã phát sinh hóa đơn)!";
         }
     }
 }
