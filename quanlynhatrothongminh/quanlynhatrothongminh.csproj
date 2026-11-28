@@ -46,16 +46,25 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BLL\HopDongBLL.cs" />
     <Compile Include="BLL\KhuTroBLL.cs" />
     <Compile Include="BLL\NguoiThueBLL.cs" />
     <Compile Include="BLL\PhongTroBLL.cs" />
     <Compile Include="DAL\DBConnection.cs" />
+    <Compile Include="DAL\HopDongDAL.cs" />
     <Compile Include="DAL\KhuTroDAL.cs" />
     <Compile Include="DAL\NguoiThueDAL.cs" />
     <Compile Include="DAL\PhongTroDAL.cs" />
+    <Compile Include="DTO\HopDongDTO.cs" />
     <Compile Include="DTO\KhuTroDTO.cs" />
     <Compile Include="DTO\NguoiThueDTO.cs" />
     <Compile Include="DTO\PhongTroDTO.cs" />
+    <Compile Include="GUI\frmHopDong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmHopDong.Designer.cs">
+      <DependentUpon>frmHopDong.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\frmKhuTro.cs">
       <SubType>Form</SubType>
     </Compile>
