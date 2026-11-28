@@ -46,16 +46,46 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BLL\ChiSoDienNuocBLL.cs" />
+    <Compile Include="BLL\DichVuBLL.cs" />
+    <Compile Include="BLL\HoaDonBLL.cs" />
+    <Compile Include="BLL\HopDongBLL.cs" />
     <Compile Include="BLL\KhuTroBLL.cs" />
     <Compile Include="BLL\NguoiThueBLL.cs" />
     <Compile Include="BLL\PhongTroBLL.cs" />
+    <Compile Include="DAL\ChiSoDienNuocDAL.cs" />
     <Compile Include="DAL\DBConnection.cs" />
+    <Compile Include="DAL\DichVuDAL.cs" />
+    <Compile Include="DAL\HoaDonDAL.cs" />
+    <Compile Include="DAL\HopDongDAL.cs" />
     <Compile Include="DAL\KhuTroDAL.cs" />
     <Compile Include="DAL\NguoiThueDAL.cs" />
     <Compile Include="DAL\PhongTroDAL.cs" />
+    <Compile Include="DTO\ChiSoDienNuocDTO.cs" />
+    <Compile Include="DTO\DichVuDTO.cs" />
+    <Compile Include="DTO\HoaDonDTO.cs" />
+    <Compile Include="DTO\HopDongDTO.cs" />
     <Compile Include="DTO\KhuTroDTO.cs" />
     <Compile Include="DTO\NguoiThueDTO.cs" />
     <Compile Include="DTO\PhongTroDTO.cs" />
+    <Compile Include="GUI\frmDienNuocDichVu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmDienNuocDichVu.Designer.cs">
+      <DependentUpon>frmDienNuocDichVu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\frmHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmHoaDon.Designer.cs">
+      <DependentUpon>frmHoaDon.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\frmHopDong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmHopDong.Designer.cs">
+      <DependentUpon>frmHopDong.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\frmKhuTro.cs">
       <SubType>Form</SubType>
     </Compile>
