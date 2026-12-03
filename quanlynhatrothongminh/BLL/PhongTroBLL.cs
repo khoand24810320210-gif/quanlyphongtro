@@ -41,6 +41,8 @@ namespace quanlynhatrothongminh.BLL
             if (maPhong <= 0) return "Vui lòng chọn phòng cần xóa!";
             if (trangThaiHienTai == "DangThue")
                 return "Không thể xóa! Phòng này đang có người thuê.";
+            if (dal.HasLienKetDuLieu(maPhong, out string lyDo))
+                return lyDo;
 
             return dal.Delete(maPhong) ? "OK" : "Xóa phòng trọ thất bại!";
         }

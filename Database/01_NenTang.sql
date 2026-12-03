@@ -36,7 +36,37 @@ CREATE TABLE NguoiThue (
 );
 GO
 
--- Du lieu mau de test nhanh
+USE QuanLyNhaTroThongMinh;
+GO
+
+CREATE TABLE TaiKhoan (
+    MaTaiKhoan INT IDENTITY(1,1) PRIMARY KEY,
+    TenDangNhap VARCHAR(50) NOT NULL UNIQUE,
+    MatKhau VARCHAR(100) NOT NULL,
+    HoTen NVARCHAR(100) NOT NULL,
+    VaiTro NVARCHAR(30) NOT NULL DEFAULT N'NhanVien', -- Admin, NhanVien
+    TrangThai BIT NOT NULL DEFAULT 1 -- 1: HoatDong, 0: Khoa
+);
+GO
+
+CREATE TABLE ThanhToan (
+    MaThanhToan INT IDENTITY(1,1) PRIMARY KEY,
+    MaHoaDon INT NOT NULL,
+    NgayThanhToan DATETIME NOT NULL DEFAULT GETDATE(),
+    SoTien DECIMAL(18,0) NOT NULL,
+    HinhThuc NVARCHAR(50) NOT NULL DEFAULT N'Tiền mặt', -- Tiền mặt, Chuyển khoản
+    NguoiThu NVARCHAR(100) NULL,
+    GhiChu NVARCHAR(255) NULL,
+    CONSTRAINT FK_ThanhToan_HoaDon FOREIGN KEY (MaHoaDon) REFERENCES HoaDon(MaHoaDon)
+);
+GO
+
+INSERT INTO TaiKhoan (TenDangNhap, MatKhau, HoTen, VaiTro, TrangThai)
+VALUES 
+('admin', '123456', N'Chủ trọ (Admin)', N'Admin', 1),
+('nhanvien', '123456', N'Nhân viên quản lý', N'NhanVien', 1);
+GO
+
 INSERT INTO KhuTro (TenKhuTro, DiaChi, SoTang, GhiChu)
 VALUES (N'Khu Tro Tay Mo 1', N'Tay Mo, Nam Tu Liem, Ha Noi', 5, N'Gan duong lon');
 

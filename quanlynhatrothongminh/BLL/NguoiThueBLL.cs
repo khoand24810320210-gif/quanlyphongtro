@@ -37,6 +37,8 @@ namespace quanlynhatrothongminh.BLL
             if (maNguoiThue <= 0) return "Vui lòng chọn người thuê cần xóa!";
             if (trangThaiHienTai == "DangO")
                 return "Không thể xóa! Người thuê này đang ở (hãy chuyển trạng thái sang DaTraPhong trước).";
+            if (dal.HasHopDong(maNguoiThue))
+                return "Không thể xóa! Người thuê này đã từng lập hợp đồng trong hệ thống.";
 
             return dal.Delete(maNguoiThue) ? "OK" : "Xóa người thuê thất bại!";
         }

@@ -77,6 +77,7 @@ namespace quanlynhatrothongminh.GUI
             {
                 Location = new Point(20, 188),
                 Size = new Size(880, 330),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 ReadOnly = true,
@@ -141,6 +142,10 @@ namespace quanlynhatrothongminh.GUI
 
         private void BtnThem_Click(object sender, EventArgs e)
         {
+            if (cboKhuTro.SelectedValue == null)
+            {
+                MessageBox.Show("Chưa có khu trọ nào! Vui lòng thêm Khu trọ trước."); return;
+            }
             if (!double.TryParse(txtDienTich.Text, out double dt) || !decimal.TryParse(txtGiaThue.Text, out decimal gia))
             {
                 MessageBox.Show("Diện tích và Giá thuê phải là số hợp lệ!"); return;
@@ -162,6 +167,10 @@ namespace quanlynhatrothongminh.GUI
         private void BtnSua_Click(object sender, EventArgs e)
         {
             if (!int.TryParse(txtMaPhong.Text, out int ma)) { MessageBox.Show("Chọn một phòng để sửa!"); return; }
+            if (cboKhuTro.SelectedValue == null)
+            {
+                MessageBox.Show("Chưa có khu trọ nào! Vui lòng thêm Khu trọ trước."); return;
+            }
             if (!double.TryParse(txtDienTich.Text, out double dt) || !decimal.TryParse(txtGiaThue.Text, out decimal gia))
             {
                 MessageBox.Show("Diện tích và Giá thuê phải là số hợp lệ!"); return;

@@ -102,6 +102,17 @@ namespace quanlynhatrothongminh.DAL
             }
         }
 
+        public bool HasHopDong(int maNguoiThue)
+        {
+            using (SqlConnection conn = DBConnection.GetConnection())
+            {
+                string query = "SELECT COUNT(*) FROM HopDong WHERE MaNguoiThue = @MaNT";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@MaNT", maNguoiThue);
+                conn.Open();
+                return (int)cmd.ExecuteScalar() > 0;
+            }
+        }
         public bool Delete(int maNguoiThue)
         {
             using (SqlConnection conn = DBConnection.GetConnection())

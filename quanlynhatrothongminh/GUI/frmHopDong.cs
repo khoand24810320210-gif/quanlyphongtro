@@ -8,12 +8,24 @@ namespace quanlynhatrothongminh.GUI
 {
     public partial class frmHopDong : Form
     {
+        private System.Windows.Forms.Label lblDangChon;
         private HopDongBLL hdBLL = new HopDongBLL();
         private int selectedMaPhong = 0;
 
         public frmHopDong()
         {
             InitializeComponent();
+            
+            lblDangChon = new System.Windows.Forms.Label
+            {
+                AutoSize = true,
+                Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.DarkGreen,
+                Location = new System.Drawing.Point(370, 20),
+                Text = ""
+            };
+            this.Controls.Add(lblDangChon);
+
             InitDefaultsAndEvents();
             LoadCombos();
             LoadData();
@@ -71,6 +83,7 @@ namespace quanlynhatrothongminh.GUI
             dtpNgayKetThuc.Value = DateTime.Now.AddMonths(6);
             cboTrangThai.SelectedIndex = 0;
             selectedMaPhong = 0;
+            lblDangChon.Text = "";
         }
 
         private void DgvHopDong_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -86,6 +99,7 @@ namespace quanlynhatrothongminh.GUI
                 txtTienCoc.Text = row.Cells["TienCoc"].Value.ToString();
                 txtGiaThue.Text = row.Cells["GiaThueThoaThuan"].Value.ToString();
                 cboTrangThai.Text = row.Cells["TrangThai"].Value.ToString();
+                lblDangChon.Text = $"Đang chọn: HĐ #{txtMaHD.Text} | {row.Cells["TenKhuTro"].Value} - {row.Cells["TenPhong"].Value} ({row.Cells["TrangThai"].Value})";
             }
         }
 

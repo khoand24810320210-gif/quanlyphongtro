@@ -62,7 +62,6 @@ namespace quanlynhatrothongminh.DAL
             {
                 conn.Open();
 
-                // 1. Kiểm tra đã xuất hóa đơn tháng này chưa
                 string qCheck = "SELECT COUNT(*) FROM HoaDon WHERE MaHopDong = @MaHD AND Thang = @Thang AND Nam = @Nam";
                 SqlCommand cmdCheck = new SqlCommand(qCheck, conn);
                 cmdCheck.Parameters.AddWithValue("@MaHD", maHopDong);
@@ -71,7 +70,6 @@ namespace quanlynhatrothongminh.DAL
                 if ((int)cmdCheck.ExecuteScalar() > 0)
                     return $"Hợp đồng này đã được lập hóa đơn tháng {thang}/{nam} rồi!";
 
-                // 2. Lấy MaPhong và GiaThueThoaThuan từ HopDong
                 string qHD = "SELECT MaPhong, GiaThueThoaThuan FROM HopDong WHERE MaHopDong = @MaHD";
                 SqlCommand cmdHD = new SqlCommand(qHD, conn);
                 cmdHD.Parameters.AddWithValue("@MaHD", maHopDong);
@@ -87,7 +85,6 @@ namespace quanlynhatrothongminh.DAL
                     else return "Không tìm thấy thông tin hợp đồng!";
                 }
 
-                // 3. Lấy chỉ số điện nước tháng này của phòng
                 string qCS = "SELECT DienCu, DienMoi, NuocCu, NuocMoi, PhiDichVuKhac FROM ChiSoDienNuoc WHERE MaPhong = @MaPhong AND Thang = @Thang AND Nam = @Nam";
                 SqlCommand cmdCS = new SqlCommand(qCS, conn);
                 cmdCS.Parameters.AddWithValue("@MaPhong", maPhong);
@@ -106,15 +103,13 @@ namespace quanlynhatrothongminh.DAL
                     else return $"Phòng này chưa được ghi chỉ số điện nước tháng {thang}/{nam}! Hãy nhập bên Form Điện Nước trước.";
                 }
 
-                // 4. Lấy đơn giá điện (kWh) và nước (Khối) từ bảng DichVu
-                decimal donGiaDien = LayDonGiaTheoDonVi(conn, "kWh", 3500);
-                decimal donGiaNuoc = LayDonGiaTheoDonVi(conn, "Khối", 20000);
+                decimal donGiaDien = LayDonGiaDichVu(conn, "kWh", "Điện", 3500);
+                decimal donGiaNuoc = LayDonGiaDichVu(conn, "Khối", "Nước", 20000);
 
                 decimal tienDien = soDien * donGiaDien;
                 decimal tienNuoc = soNuoc * donGiaNuoc;
                 decimal tongTien = tienPhong + tienDien + tienNuoc + phiDVKhac;
 
-                // 5. Thêm mới vào bảng HoaDon
                 string qInsert = @"INSERT INTO HoaDon (MaHopDong, Thang, Nam, NgayLap, TienPhong, TienDien, TienNuoc, TienDichVu, TongTien, TrangThai)
                                    VALUES (@MaHD, @Thang, @Nam, GETDATE(), @TienPhong, @TienDien, @TienNuoc, @TienDV, @TongTien, N'ChuaThanhToan')";
                 SqlCommand cmdIn = new SqlCommand(qInsert, conn);
@@ -131,13 +126,14 @@ namespace quanlynhatrothongminh.DAL
             }
         }
 
-        private decimal LayDonGiaTheoDonVi(SqlConnection conn, string donViTinh, decimal macDinh)
+        private decimal LayDonGiaDichVu(SqlConnection conn, string donViTinh, string tenDV, decimal macDinh)
         {
-            string query = "SELECT TOP 1 DonGia FROM DichVu WHERE DonViTinh LIKE @DVT";
+            string query = "SELECT TOP 1 DonGia FROM DichVu WHERE DonViTinh LIKE @DVT OR TenDichVu LIKE @TenDV";
             SqlCommand cmd = new SqlCommand(query, conn);
             cmd.Parameters.AddWithValue("@DVT", "%" + donViTinh + "%");
+            cmd.Parameters.AddWithValue("@TenDV", "%" + tenDV + "%");
             object res = cmd.ExecuteScalar();
-            return res != null ? Convert.ToDecimal(res) : macDinh;
+            return (res != null && res != DBNull.Value) ? Convert.ToDecimal(res) : macDinh;
         }
 
         public bool Delete(int maHoaDon)

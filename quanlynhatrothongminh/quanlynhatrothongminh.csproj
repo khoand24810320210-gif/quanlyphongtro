@@ -53,6 +53,8 @@
     <Compile Include="BLL\KhuTroBLL.cs" />
     <Compile Include="BLL\NguoiThueBLL.cs" />
     <Compile Include="BLL\PhongTroBLL.cs" />
+    <Compile Include="BLL\TaiKhoanBLL.cs" />
+    <Compile Include="BLL\ThanhToanThongKeBLL.cs" />
     <Compile Include="DAL\ChiSoDienNuocDAL.cs" />
     <Compile Include="DAL\DBConnection.cs" />
     <Compile Include="DAL\DichVuDAL.cs" />
@@ -61,6 +63,8 @@
     <Compile Include="DAL\KhuTroDAL.cs" />
     <Compile Include="DAL\NguoiThueDAL.cs" />
     <Compile Include="DAL\PhongTroDAL.cs" />
+    <Compile Include="DAL\TaiKhoanDAL.cs" />
+    <Compile Include="DAL\ThanhToanThongKeDAL.cs" />
     <Compile Include="DTO\ChiSoDienNuocDTO.cs" />
     <Compile Include="DTO\DichVuDTO.cs" />
     <Compile Include="DTO\HoaDonDTO.cs" />
@@ -68,6 +72,27 @@
     <Compile Include="DTO\KhuTroDTO.cs" />
     <Compile Include="DTO\NguoiThueDTO.cs" />
     <Compile Include="DTO\PhongTroDTO.cs" />
+    <Compile Include="DTO\Session.cs" />
+    <Compile Include="DTO\TaiKhoanDTO.cs" />
+    <Compile Include="DTO\ThanhToanDTO.cs" />
+    <Compile Include="GUI\frmDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmDangNhap.Designer.cs">
+      <DependentUpon>frmDangNhap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\frmThanhToanThongKe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmThanhToanThongKe.Designer.cs">
+      <DependentUpon>frmThanhToanThongKe.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\frmDienNuocDichVu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -131,6 +156,8 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Content Include="database.sql" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

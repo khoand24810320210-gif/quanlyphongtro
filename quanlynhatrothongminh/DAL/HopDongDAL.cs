@@ -90,6 +90,15 @@ namespace quanlynhatrothongminh.DAL
                     cmd2.Parameters.AddWithValue("@MaPhong", hd.MaPhong);
                     cmd2.ExecuteNonQuery();
 
+                    string qUpdateNT = @"UPDATE NguoiThue 
+                                         SET MaPhong = @MaPhong, TrangThai = N'DangO', NgayVaoO = ISNULL(NgayVaoO, @NgayBD) 
+                                         WHERE MaNguoiThue = @MaNT";
+                    SqlCommand cmd3 = new SqlCommand(qUpdateNT, conn, tran);
+                    cmd3.Parameters.AddWithValue("@MaPhong", hd.MaPhong);
+                    cmd3.Parameters.AddWithValue("@NgayBD", hd.NgayBatDau.Date);
+                    cmd3.Parameters.AddWithValue("@MaNT", hd.MaNguoiThue);
+                    cmd3.ExecuteNonQuery();
+
                     tran.Commit();
                     return true;
                 }
@@ -127,6 +136,10 @@ namespace quanlynhatrothongminh.DAL
                 SqlTransaction tran = conn.BeginTransaction();
                 try
                 {
+                    SqlCommand cmdGetNT = new SqlCommand("SELECT MaNguoiThue FROM HopDong WHERE MaHopDong = @MaHD", conn, tran);
+                    cmdGetNT.Parameters.AddWithValue("@MaHD", maHopDong);
+                    object ntObj = cmdGetNT.ExecuteScalar();
+
                     string qHD = "UPDATE HopDong SET TrangThai = N'DaThanhLy', NgayKetThuc = GETDATE() WHERE MaHopDong = @MaHD";
                     SqlCommand cmd1 = new SqlCommand(qHD, conn, tran);
                     cmd1.Parameters.AddWithValue("@MaHD", maHopDong);
@@ -136,6 +149,19 @@ namespace quanlynhatrothongminh.DAL
                     SqlCommand cmd2 = new SqlCommand(qPhong, conn, tran);
                     cmd2.Parameters.AddWithValue("@MaPhong", maPhong);
                     cmd2.ExecuteNonQuery();
+
+                    if (ntObj != null && ntObj != DBNull.Value)
+                    {
+                        int maNT = Convert.ToInt32(ntObj);
+                        SqlCommand cmdCheck = new SqlCommand("SELECT COUNT(*) FROM HopDong WHERE MaNguoiThue = @MaNT AND TrangThai = N'DangHieuLuc'", conn, tran);
+                        cmdCheck.Parameters.AddWithValue("@MaNT", maNT);
+                        if ((int)cmdCheck.ExecuteScalar() == 0)
+                        {
+                            SqlCommand cmd3 = new SqlCommand("UPDATE NguoiThue SET MaPhong = NULL, TrangThai = N'DaTraPhong' WHERE MaNguoiThue = @MaNT", conn, tran);
+                            cmd3.Parameters.AddWithValue("@MaNT", maNT);
+                            cmd3.ExecuteNonQuery();
+                        }
+                    }
 
                     tran.Commit();
                     return true;
@@ -156,6 +182,10 @@ namespace quanlynhatrothongminh.DAL
                 SqlTransaction tran = conn.BeginTransaction();
                 try
                 {
+                    SqlCommand cmdGetNT = new SqlCommand("SELECT MaNguoiThue FROM HopDong WHERE MaHopDong = @MaHD", conn, tran);
+                    cmdGetNT.Parameters.AddWithValue("@MaHD", maHopDong);
+                    object ntObj = cmdGetNT.ExecuteScalar();
+
                     string qDel = "DELETE FROM HopDong WHERE MaHopDong = @MaHD";
                     SqlCommand cmd1 = new SqlCommand(qDel, conn, tran);
                     cmd1.Parameters.AddWithValue("@MaHD", maHopDong);
@@ -167,6 +197,19 @@ namespace quanlynhatrothongminh.DAL
                         SqlCommand cmd2 = new SqlCommand(qPhong, conn, tran);
                         cmd2.Parameters.AddWithValue("@MaPhong", maPhong);
                         cmd2.ExecuteNonQuery();
+
+                        if (ntObj != null && ntObj != DBNull.Value)
+                        {
+                            int maNT = Convert.ToInt32(ntObj);
+                            SqlCommand cmdCheck = new SqlCommand("SELECT COUNT(*) FROM HopDong WHERE MaNguoiThue = @MaNT AND TrangThai = N'DangHieuLuc'", conn, tran);
+                            cmdCheck.Parameters.AddWithValue("@MaNT", maNT);
+                            if ((int)cmdCheck.ExecuteScalar() == 0)
+                            {
+                                SqlCommand cmd3 = new SqlCommand("UPDATE NguoiThue SET MaPhong = NULL, TrangThai = N'DaTraPhong' WHERE MaNguoiThue = @MaNT", conn, tran);
+                                cmd3.Parameters.AddWithValue("@MaNT", maNT);
+                                cmd3.ExecuteNonQuery();
+                            }
+                        }
                     }
 
                     tran.Commit();

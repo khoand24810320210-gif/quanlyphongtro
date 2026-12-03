@@ -7,6 +7,7 @@ namespace quanlynhatrothongminh.GUI
 {
     public partial class frmDienNuocDichVu : Form
     {
+        private bool isSelectingGridRow = false;
         private ChiSoDienNuocBLL csBLL = new ChiSoDienNuocBLL();
         private DichVuBLL dvBLL = new DichVuBLL();
 
@@ -53,6 +54,7 @@ namespace quanlynhatrothongminh.GUI
 
         private void TuDongDienChiSoCu()
         {
+            if (isSelectingGridRow) return;
             if (cboPhong.SelectedValue != null && int.TryParse(cboPhong.SelectedValue.ToString(), out int maPhong))
             {
                 var (dienCu, nuocCu) = csBLL.GetChiSoThangTruoc(maPhong, (int)numThang.Value, (int)numNam.Value);
@@ -80,17 +82,24 @@ namespace quanlynhatrothongminh.GUI
         {
             if (e.RowIndex >= 0)
             {
-                DataGridViewRow row = dgvChiSo.Rows[e.RowIndex];
-                txtMaChiSo.Text = row.Cells["MaChiSo"].Value.ToString();
-                cboPhong.SelectedValue = Convert.ToInt32(row.Cells["MaPhong"].Value);
-                txtDienCu.Text = row.Cells["DienCu"].Value.ToString();
-                txtDienMoi.Text = row.Cells["DienMoi"].Value.ToString();
-                txtNuocCu.Text = row.Cells["NuocCu"].Value.ToString();
-                txtNuocMoi.Text = row.Cells["NuocMoi"].Value.ToString();
-                txtPhiDVKhac.Text = row.Cells["PhiDichVuKhac"].Value.ToString();
+                isSelectingGridRow = true;
+                try
+                {
+                    DataGridViewRow row = dgvChiSo.Rows[e.RowIndex];
+                    txtMaChiSo.Text = row.Cells["MaChiSo"].Value.ToString();
+                    cboPhong.SelectedValue = Convert.ToInt32(row.Cells["MaPhong"].Value);
+                    txtDienCu.Text = row.Cells["DienCu"].Value.ToString();
+                    txtDienMoi.Text = row.Cells["DienMoi"].Value.ToString();
+                    txtNuocCu.Text = row.Cells["NuocCu"].Value.ToString();
+                    txtNuocMoi.Text = row.Cells["NuocMoi"].Value.ToString();
+                    txtPhiDVKhac.Text = row.Cells["PhiDichVuKhac"].Value.ToString();
+                }
+                finally
+                {
+                    isSelectingGridRow = false;
+                }
             }
         }
-
         private void BtnLuuCS_Click(object sender, EventArgs e)
         {
             if (cboPhong.SelectedValue == null) { MessageBox.Show("Chưa có phòng nào đang thuê!"); return; }

@@ -99,6 +99,39 @@ namespace quanlynhatrothongminh.DAL
             }
         }
 
+        public bool HasLienKetDuLieu(int maPhong, out string lyDo)
+        {
+            lyDo = "";
+            using (SqlConnection conn = DBConnection.GetConnection())
+            {
+                conn.Open();
+
+                SqlCommand cmd1 = new SqlCommand("SELECT COUNT(*) FROM HopDong WHERE MaPhong = @Ma", conn);
+                cmd1.Parameters.AddWithValue("@Ma", maPhong);
+                if ((int)cmd1.ExecuteScalar() > 0)
+                {
+                    lyDo = "Không thể xóa! Phòng này đã có lịch sử hợp đồng thuê.";
+                    return true;
+                }
+
+                SqlCommand cmd2 = new SqlCommand("SELECT COUNT(*) FROM ChiSoDienNuoc WHERE MaPhong = @Ma", conn);
+                cmd2.Parameters.AddWithValue("@Ma", maPhong);
+                if ((int)cmd2.ExecuteScalar() > 0)
+                {
+                    lyDo = "Không thể xóa! Phòng này đã có dữ liệu chỉ số điện nước.";
+                    return true;
+                }
+
+                SqlCommand cmd3 = new SqlCommand("SELECT COUNT(*) FROM NguoiThue WHERE MaPhong = @Ma", conn);
+                cmd3.Parameters.AddWithValue("@Ma", maPhong);
+                if ((int)cmd3.ExecuteScalar() > 0)
+                {
+                    lyDo = "Không thể xóa! Đang có người thuê được gán vào phòng này.";
+                    return true;
+                }
+            }
+            return false;
+        }
         public bool Delete(int maPhong)
         {
             using (SqlConnection conn = DBConnection.GetConnection())
