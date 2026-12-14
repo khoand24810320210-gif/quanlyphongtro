@@ -73,3 +73,19 @@ Quản lý Hóa đơn hàng tháng: Tự động tổng hợp tiền phòng, ti�
 Thanh toán & Thu tiền hóa đơn: Ghi nhận phiếu thu tiền mặt hoặc chuyển khoản cho các hóa đơn chưa thanh toán và tự động cập nhật trạng thái sang Đã thanh toán.
 
 Thống kê doanh thu & Báo cáo: Lọc dữ liệu theo khoảng thời gian, thống kê tổng doanh thu thực thu, tổng công nợ chưa thanh toán và lịch sử giao dịch.
+
+# V. Kiến trúc hệ thống & Công nghệ sử dụng
+
+Ngôn ngữ & Nền tảng: C# / .NET Framework (Windows Forms)
+
+Cơ sở dữ liệu: Microsoft SQL Server (QuanLyNhaTroThongMinh gồm 9 bảng chuẩn hóa: KhuTro, PhongTro, NguoiThue, HopDong, DichVu, ChiSoDienNuoc, HoaDon, TaiKhoan, ThanhToan)
+
+Kiến trúc phần mềm (4-Tier Architecture):
+
+DTO (Data Transfer Object): Đóng gói các đối tượng thực thể truyền dữ liệu giữa các tầng.
+
+DAL (Data Access Layer): Kết nối SQL Server qua DBConnection và truy vấn an toàn với SqlParameter.
+
+BLL (Business Logic Layer): Xử lý logic nghiệp vụ và kiểm tra ràng buộc dữ liệu đầu vào.
+
+GUI (Graphical User Interface): Giao diện Windows Forms trực quan, thân thiện với người dùng.
