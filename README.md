@@ -17,7 +17,7 @@ Lớp: D19QTANM1 (Khóa học: 2024 – 2029)
 
 Giảng viên hướng dẫn: ThS. Cấn Đức Điệp
 
-STT	Họ và tên sinh viên	Mã sinh viên	Phân công chức năng
+STT	Họ và tên sinh viên	Mã sinh viên	Phân công chức năng  
 1	Nguyễn Đăng Khoa	24810320210	
 Nhóm chức năng nền tảng : 
    - Quản lý Khu trọ (frmKhuTro)
