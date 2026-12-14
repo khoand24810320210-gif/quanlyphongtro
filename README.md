@@ -1,5 +1,5 @@
 # Xây Dựng Và Quản Lý Phòng trọ
- I. Giới thiệu đề tài
+ ##I. Giới thiệu đề tài
 
 -Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh là ứng dụng được xây dựng nhằm số hóa và tự động hóa toàn diện quy trình vận hành các khu nhà trọ, chung cư mini quy mô vừa và nhỏ.
 
@@ -8,7 +8,7 @@
 
 
 
-II. Thông tin nhóm thực hiện & Phân công chức năng
+##II. Thông tin nhóm thực hiện & Phân công chức năng
 Trường: Đại học Điện lực (Electric Power University)
 
 Khoa: Điện toán và Công nghệ số Năng lượng
@@ -57,7 +57,7 @@ Nhóm chức năng hệ thống & tài chính :
 
 
 
- IV. Các chức năng chính của hệ thống
+ ##IV. Các chức năng chính của hệ thống
 Quản lý Khu trọ: Thêm, sửa, xóa, tìm kiếm thông tin các tòa nhà/khu trọ (tên khu, địa chỉ, số tầng, trạng thái hoạt động).
 
 Quản lý Phòng trọ: Quản lý danh sách phòng theo từng khu trọ, diện tích, giá thuê niêm yết, số người ở tối đa và lọc trạng thái phòng (Trống, Đang thuê, Bảo trì).
