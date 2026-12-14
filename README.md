@@ -5,6 +5,9 @@
 
 -Thay thế hoàn toàn phương pháp ghi chép sổ sách giấy hoặc quản lý rời rạc trên Excel, hệ thống giúp chủ trọ và nhân viên quản lý theo dõi chính xác trạng thái phòng theo thời gian thực, lưu trữ hồ sơ cư dân, quản lý hợp đồng thuê, tự động tính toán chỉ số điện nước tiêu thụ hàng tháng, phát hành hóa đơn và thống kê dòng tiền doanh thu minh bạch.
 
+
+
+
 II. Thông tin nhóm thực hiện & Phân công chức năng
 Trường: Đại học Điện lực (Electric Power University)
 
@@ -18,28 +21,40 @@ Giảng viên hướng dẫn: ThS. Cấn Đức Điệp
 
 STT	Họ và tên sinh viên	Mã sinh viên	Phân công chức năng
 1	Nguyễn Đăng Khoa	24810320210	
-Nhóm chức năng nền tảng : - Quản lý Khu trọ (frmKhuTro)
-                          - Quản lý Phòng trọ (frmPhongTro)
-                          - Quản lý Người thuê (frmNguoiThue)
+Nhóm chức năng nền tảng : 
+   - Quản lý Khu trọ (frmKhuTro)
+
+   - Quản lý Phòng trọ (frmPhongTro
+
+   - Quản lý Người thuê (frmNguoiThue)
 
 
                           
 
 2	Nguyễn Hải Long	24810320154
-Nhóm chức năng nghiệp vụ vận hành : - Quản lý Hợp đồng thuê phòng (frmHopDong)
-                                    - Quản lý Điện, Nước & Dịch vụ (frmDienNuocDichVu)
-                                    - Quản lý Hóa đơn hàng tháng (frmHoaDon)
+Nhóm chức năng nghiệp vụ vận hành : 
+   - Quản lý Hợp đồng thuê phòng (frmHopDong)
+     
+   - Quản lý Điện, Nước & Dịch vụ (frmDienNuocDichVu)
+  
+   - Quản lý Hóa đơn hàng tháng (frmHoaDon)
 
                                     
 
                                   
 
 3	Nguyễn Khánh Đức	Đang cập nhật	
-Nhóm chức năng hệ thống & tài chính : - Đăng nhập & Phân quyền hệ thống (frmDangNhap, frmMain)
-                                      - Thanh toán & Thu tiền hóa đơn (frmThanhToanThongke)
-                                      - Thống kê doanh thu & Báo cáo (frmThanhToanThongKe)
+Nhóm chức năng hệ thống & tài chính : 
+ - Đăng nhập & Phân quyền hệ thống (frmDangNhap, frmMain)
+ 
+ - Thanh toán & Thu tiền hóa đơn (frmThanhToanThongke)
+
+ - Thống kê doanh thu & Báo cáo (frmThanhToanThongKe)
 
                                       
+
+
+
 
 
  IV. Các chức năng chính của hệ thống
