@@ -1,14 +1,12 @@
 # Xây Dựng Và Quản Lý Phòng trọ
- ##I. Giới thiệu đề tài
+ ## I. Giới thiệu đề tài
 
--Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh là ứng dụng được xây dựng nhằm số hóa và tự động hóa toàn diện quy trình vận hành các khu nhà trọ, chung cư mini quy mô vừa và nhỏ.
-
--Thay thế hoàn toàn phương pháp ghi chép sổ sách giấy hoặc quản lý rời rạc trên Excel, hệ thống giúp chủ trọ và nhân viên quản lý theo dõi chính xác trạng thái phòng theo thời gian thực, lưu trữ hồ sơ cư dân, quản lý hợp đồng thuê, tự động tính toán chỉ số điện nước tiêu thụ hàng tháng, phát hành hóa đơn và thống kê dòng tiền doanh thu minh bạch.
-
+- Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh là ứng dụng được xây dựng nhằm số hóa và tự động hóa toàn diện quy trình vận hành các khu nhà trọ, chung cư mini quy mô vừa và nhỏ.
+- Thay thế hoàn toàn phương pháp ghi chép sổ sách giấy hoặc quản lý rời rạc trên Excel, hệ thống giúp chủ trọ và nhân viên quản lý theo dõi chính xác trạng thái phòng theo thời gian thực, lưu trữ hồ sơ cư dân, quản lý hợp đồng thuê, tự động tính toán chỉ số điện nước tiêu thụ hàng tháng, phát hành hóa đơn và thống kê dòng tiền doanh thu minh bạch.
 
 
+## II. Thông tin nhóm thực hiện & Phân công chức năng
 
-##II. Thông tin nhóm thực hiện & Phân công chức năng
 Trường: Đại học Điện lực (Electric Power University)
 
 Khoa: Điện toán và Công nghệ số Năng lượng
@@ -57,7 +55,7 @@ Nhóm chức năng hệ thống & tài chính :
 
 
 
- ##IV. Các chức năng chính của hệ thống
+ ## IV. Các chức năng chính của hệ thống
 Quản lý Khu trọ: Thêm, sửa, xóa, tìm kiếm thông tin các tòa nhà/khu trọ (tên khu, địa chỉ, số tầng, trạng thái hoạt động).
 
 Quản lý Phòng trọ: Quản lý danh sách phòng theo từng khu trọ, diện tích, giá thuê niêm yết, số người ở tối đa và lọc trạng thái phòng (Trống, Đang thuê, Bảo trì).
