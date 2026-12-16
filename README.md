@@ -92,7 +92,7 @@ Quản lý danh sách phòng trực thuộc từng khu trọ với đầy đủ 
 <img width="1518" height="865" alt="image" src="https://github.com/user-attachments/assets/18b9f005-5399-44a6-8873-a089f0a81226" />
 
 
-> *Hình 4: Giao diện chức năng Quản lý Phòng trọ (`frmPhongTro`)*
+ *Hình 4: Giao diện chức năng Quản lý Phòng trọ (`frmPhongTro`)*
 
 ---
 
