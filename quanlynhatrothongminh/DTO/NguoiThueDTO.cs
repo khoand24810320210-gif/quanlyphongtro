@@ -5,7 +5,7 @@ namespace quanlynhatrothongminh.DTO
     public class NguoiThueDTO
     {
         public int MaNguoiThue { get; set; }
-        public int? MaPhong { get; set; } // Cho phép null nếu chưa xếp phòng
+        public int? MaPhong { get; set; } 
         public string HoTen { get; set; }
         public string CCCD { get; set; }
         public string SoDienThoai { get; set; }
