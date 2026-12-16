@@ -112,7 +112,7 @@ Cho phép lập hợp đồng mới (tự động cập nhật trạng thái ph�
 <img width="1512" height="857" alt="image" src="https://github.com/user-attachments/assets/5391df56-1ffa-4a33-8a33-ced84c7da9ff" />
 
 
-> *Hình 6: Giao diện chức năng Quản lý Hợp đồng thuê phòng (`frmHopDong`)*
+ *Hình 6: Giao diện chức năng Quản lý Hợp đồng thuê phòng (`frmHopDong`)*
 
 ---
 
@@ -132,7 +132,7 @@ Tự động truy xuất giá thuê hợp đồng, tính toán lượng điện 
 <img width="1512" height="851" alt="image" src="https://github.com/user-attachments/assets/2c3a8077-7c5c-44cc-bd61-5db57f559b13" />
 
 
-> *Hình 8: Giao diện chức năng Quản lý Hóa đơn hàng tháng (`frmHoaDon`)*
+ *Hình 8: Giao diện chức năng Quản lý Hóa đơn hàng tháng (`frmHoaDon`)*
 
 ---
 
@@ -143,7 +143,7 @@ Ghi nhận phiếu thu tiền mặt hoặc chuyển khoản cho các hóa đơn 
 
 <img width="1495" height="852" alt="image" src="https://github.com/user-attachments/assets/cede6adb-d0a6-47c9-bcf8-9ac792199a83" />
 
-> *Hình 9: Giao diện chức năng Thanh toán & Thống kê doanh thu (`frmThanhToanThongKe`),*
+ *Hình 9: Giao diện chức năng Thanh toán & Thống kê doanh thu (`frmThanhToanThongKe`),*
  ## IV. Các chức năng chính của hệ thống
 Quản lý Khu trọ: Thêm, sửa, xóa, tìm kiếm thông tin các tòa nhà/khu trọ (tên khu, địa chỉ, số tầng, trạng thái hoạt động).
 
