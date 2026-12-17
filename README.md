@@ -44,7 +44,7 @@ Dự án được chia cho 3 thành viên, bám sát 9 bảng trong cơ sở d�
 | :--- | :--- | :-: | :--- | :--- |
 | Thành viên 1 | Nguyễn Đăng Khoa | `24810320210` | Nhóm chức năng nền tảng (Khu trọ, Phòng trọ, Người thuê) | `feature/nen-tang` |
 | Thành viên 2 | Nguyễn Hải Long | `24810320154` | Nhóm nghiệp vụ vận hành (Hợp đồng, Điện nước & Dịch vụ, Hóa đơn) | `feature/nghiep-vu` |
-| Thành viên 3 | Nguyễn Khánh Đức |'24810320072'| Nhóm hệ thống & tài chính (Đăng nhập, Phân quyền, Thanh toán & Thống kê) | `feature/he-thong-thong-ke` |
+| Thành viên 3 | Nguyễn Khánh Đức | `24810320072` | Nhóm hệ thống & tài chính (Đăng nhập, Phân quyền, Thanh toán & Thống kê) | `feature/he-thong-thong-ke` |
 
 ### Thành viên 1: Nguyễn Đăng Khoa — Nhóm chức năng nền tảng (`feature/nen-tang`)
 
