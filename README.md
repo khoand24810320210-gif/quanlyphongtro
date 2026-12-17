@@ -345,7 +345,7 @@ git push -u origin feature/ten-nhanh
 
 
 
-## III. Giao diện minh họa và luồng hoạt động của hệ thống
+## II. Giao diện minh họa và luồng hoạt động của hệ thống
 
 ### 1. Chức năng Đăng nhập hệ thống (`frmDangNhap`)
 Là cửa ngõ bảo mật đầu tiên khi khởi động ứng dụng. Hệ thống kiểm tra tài khoản (`TenDangNhap`), mật khẩu (`MatKhau`) và trạng thái hoạt động đối chiếu với bảng `TaiKhoan` trong cơ sở dữ liệu trước khi khởi tạo phiên làm việc (`Session`).
