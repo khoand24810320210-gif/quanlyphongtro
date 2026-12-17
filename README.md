@@ -1,15 +1,15 @@
 # Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh (QuanLyNhaTroThongMinh)
 
-Phần mềm quản lý phòng trọ, nhà cho thuê và chung cư mini được xây dựng bằng C# Windows Forms, .NET và Microsoft SQL Server theo kiến trúc 4 tầng (DTO, DAL, BLL, GUI). Dự án phục vụ đồ án môn **Lập trình .NET** (Khoa Điện toán và Công nghệ số Năng lượng, Trường Đại học Điện lực), được phát triển theo nhóm 3 thành viên.
+## I.Phần mềm quản lý phòng trọ, nhà cho thuê và chung cư mini được xây dựng bằng C# Windows Forms, .NET và Microsoft SQL Server theo kiến trúc 4 tầng (DTO, DAL, BLL, GUI). Dự án phục vụ đồ án môn **Lập trình .NET** (Khoa Điện toán và Công nghệ số Năng lượng, Trường Đại học Điện lực), được phát triển theo nhóm 3 thành viên.
 
 ---
 
-## 1. Mục tiêu dự án
+### 1. Mục tiêu dự án
 
 Xây dựng ứng dụng desktop hỗ trợ các nghiệp vụ cốt lõi của chủ trọ và ban quản lý nhà cho thuê:
 
 * Đăng nhập và phân quyền tài khoản (**Chủ trọ / Admin** và **Nhân viên quản lý / NhanVien**).
-* Quản lý danh sách khu trọ, tòa nhà, phòng trọ và trạng thái phòng theo thời gian thực (`Trống`, `Đang thuê`, `Bảo trì`).
+* Quản lý danh sách khu trọ, tòa nhà, phòng trọ và trạng thái phòng theo thời gian thực ('Trống', 'Đang thuê', 'Bảo trì').
 * Quản lý hồ sơ người thuê (kiểm tra trùng số CCCD, lưu thông tin cư trú).
 * Lập và thanh lý hợp đồng thuê phòng (tự động đồng bộ trạng thái phòng).
 * Thiết lập đơn giá dịch vụ và chốt chỉ số điện, nước hàng tháng (kiểm tra chỉ số mới >= chỉ số cũ).
@@ -19,7 +19,7 @@ Phạm vi được thiết kế vừa vặn để nhóm hoàn thành, tích hợ
 
 ---
 
-## 2. Công nghệ sử dụng
+### 2. Công nghệ sử dụng
 
 | Thành phần | Công nghệ |
 | :--- | :--- |
@@ -36,7 +36,7 @@ Tất cả thành viên dùng chung phiên bản Visual Studio và đồng bộ 
 
 ---
 
-## 3. Phân công thành viên, phạm vi chức năng và danh sách file
+### 3. Phân công thành viên, phạm vi chức năng và danh sách file
 
 Dự án được chia cho 3 thành viên, bám sát 9 bảng trong cơ sở dữ liệu `QuanLyNhaTroThongMinh`. Mỗi thành viên chịu trách nhiệm xuyên suốt cả 4 tầng (GUI, BLL, DAL, DTO) cho phân hệ của mình.
 
@@ -71,7 +71,7 @@ Dự án được chia cho 3 thành viên, bám sát 9 bảng trong cơ sở d�
   * `GUI/frmPhongTro.cs`, `frmPhongTro.Designer.cs`, `frmPhongTro.resx`
   * `GUI/frmNguoiThue.cs`, `frmNguoiThue.Designer.cs`, `frmNguoiThue.resx`
 
-### Thành viên 2: Nguyễn Hải Long — Nhóm nghiệp vụ vận hành (`feature/nghiep-vu`)
+#### Thành viên 2: Nguyễn Hải Long — Nhóm nghiệp vụ vận hành (`feature/nghiep-vu`)
 
 **Công việc đảm nhận:**
 
@@ -95,7 +95,7 @@ Dự án được chia cho 3 thành viên, bám sát 9 bảng trong cơ sở d�
   * `GUI/frmDienNuocDichVu.cs`, `frmDienNuocDichVu.Designer.cs`, `frmDienNuocDichVu.resx`
   * `GUI/frmHoaDon.cs`, `frmHoaDon.Designer.cs`, `frmHoaDon.resx`
 
-### Thành viên 3: Nguyễn Khánh Đức — Nhóm hệ thống & tài chính (`feature/he-thong-thong-ke`)
+#### Thành viên 3: Nguyễn Khánh Đức — Nhóm hệ thống & tài chính (`feature/he-thong-thong-ke`)
 
 **Công việc đảm nhận:**
 
@@ -123,7 +123,7 @@ Phân công trên là phân công chính. Các thành viên phối hợp khi ch�
 
 ---
 
-## 4. Cấu trúc Solution và thư mục
+### 4. Cấu trúc Solution và thư mục
 
 ```text
 QuanLyNhaTroThongMinh/
@@ -213,7 +213,7 @@ Không để `GUI` truy vấn SQL trực tiếp. Không đẩy mật khẩu SQL 
 
 ---
 
-## 5. Cơ sở dữ liệu dùng chung
+### 5. Cơ sở dữ liệu dùng chung
 
 Cả nhóm sử dụng một database SQL Server tên `QuanLyNhaTroThongMinh` được khởi tạo từ các kịch bản trong thư mục `SQL/`.
 
@@ -237,16 +237,16 @@ Cả nhóm sử dụng một database SQL Server tên `QuanLyNhaTroThongMinh` đ
 
 ---
 
-## 6. Quy trình nghiệp vụ cần thống nhất
+### 6. Quy trình nghiệp vụ cần thống nhất
 
-### Lập hợp đồng & Trả phòng
+#### Lập hợp đồng & Trả phòng
 
 1. Chọn phòng có trạng thái `Trống` và người thuê tương ứng.
 2. Nhập giá thuê thỏa thuận, tiền cọc và thời hạn hợp đồng.
 3. Khi lưu hợp đồng mới, hệ thống tự động chuyển trạng thái phòng sang `Đang thuê`.
 4. Khi thanh lý hợp đồng, hệ thống tự động trả trạng thái phòng về `Trống`.
 
-### Chốt điện nước & Xuất hóa đơn
+#### Chốt điện nước & Xuất hóa đơn
 
 1. Chọn phòng/hợp đồng và nhập chỉ số điện mới, nước mới của tháng (bắt buộc **chỉ số mới >= chỉ số cũ**).
 2. Hệ thống tự động lấy đơn giá từ bảng `DichVu`, cộng tiền phòng và phí dịch vụ để xuất hóa đơn ở trạng thái `Chưa thanh toán`.
@@ -254,7 +254,7 @@ Cả nhóm sử dụng một database SQL Server tên `QuanLyNhaTroThongMinh` đ
 
 ---
 
-## 7. Quy ước Git và GitHub
+### 7. Quy ước Git và GitHub
 
 ```text
 main
@@ -293,7 +293,7 @@ git push -u origin feature/ten-nhanh
 
 ---
 
-## 8. Quy ước code
+### 8. Quy ước code
 
 * Dùng `PascalCase` cho class, method, property: `PhongTroBLL`, `GetAll()`, `MaPhong`.
 * Tên lớp tầng nghiệp vụ kết thúc bằng `BLL`: `PhongTroBLL`.
@@ -304,7 +304,7 @@ git push -u origin feature/ten-nhanh
 
 ---
 
-## 9. Checklist trước khi hoàn thành
+### 9. Checklist trước khi hoàn thành
 
 **Môi trường & Database:**
 
@@ -324,7 +324,7 @@ git push -u origin feature/ten-nhanh
 
 ---
 
-## 10. Hướng dẫn chạy dự án
+### 10. Hướng dẫn chạy dự án
 
 1. Cài **Visual Studio 2022** và workload **.NET desktop development**.
 2. Cài **Microsoft SQL Server** và **SQL Server Management Studio (SSMS)**.
@@ -335,7 +335,7 @@ git push -u origin feature/ten-nhanh
 7. Chuột phải vào project `GUI` → chọn **Set as Startup Project**.
 8. Build Solution (`Ctrl + Shift + B`) và nhấn `F5` để chạy ứng dụng.
 
-### Tài khoản đăng nhập mẫu
+#### Tài khoản đăng nhập mẫu
 
 | Tên đăng nhập | Mật khẩu | Vai trò | Quyền hạn |
 | :--- | :--- | :--- | :--- |
