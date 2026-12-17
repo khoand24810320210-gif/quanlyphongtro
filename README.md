@@ -1,55 +1,346 @@
-# Xây Dựng Và Quản Lý Phòng trọ
- ## I. Giới thiệu đề tài
+# Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh (QuanLyNhaTroThongMinh)
 
-- Hệ thống Quản lý Phòng trọ và Nhà cho thuê thông minh là ứng dụng được xây dựng nhằm số hóa và tự động hóa toàn diện quy trình vận hành các khu nhà trọ, chung cư mini quy mô vừa và nhỏ.
-- Thay thế hoàn toàn phương pháp ghi chép sổ sách giấy hoặc quản lý rời rạc trên Excel, hệ thống giúp chủ trọ và nhân viên quản lý theo dõi chính xác trạng thái phòng theo thời gian thực, lưu trữ hồ sơ cư dân, quản lý hợp đồng thuê, tự động tính toán chỉ số điện nước tiêu thụ hàng tháng, phát hành hóa đơn và thống kê dòng tiền doanh thu minh bạch.
+Phần mềm quản lý phòng trọ, nhà cho thuê và chung cư mini được xây dựng bằng C# Windows Forms, .NET và Microsoft SQL Server theo kiến trúc 4 tầng (DTO, DAL, BLL, GUI). Dự án phục vụ đồ án môn **Lập trình .NET** (Khoa Điện toán và Công nghệ số Năng lượng, Trường Đại học Điện lực), được phát triển theo nhóm 3 thành viên.
 
+---
 
-## II. Thông tin nhóm thực hiện & Phân công chức năng
+## 1. Mục tiêu dự án
 
-Trường: Đại học Điện lực (Electric Power University)
+Xây dựng ứng dụng desktop hỗ trợ các nghiệp vụ cốt lõi của chủ trọ và ban quản lý nhà cho thuê:
 
-Khoa: Điện toán và Công nghệ số Năng lượng
+* Đăng nhập và phân quyền tài khoản (**Chủ trọ / Admin** và **Nhân viên quản lý / NhanVien**).
+* Quản lý danh sách khu trọ, tòa nhà, phòng trọ và trạng thái phòng theo thời gian thực (`Trống`, `Đang thuê`, `Bảo trì`).
+* Quản lý hồ sơ người thuê (kiểm tra trùng số CCCD, lưu thông tin cư trú).
+* Lập và thanh lý hợp đồng thuê phòng (tự động đồng bộ trạng thái phòng).
+* Thiết lập đơn giá dịch vụ và chốt chỉ số điện, nước hàng tháng (kiểm tra chỉ số mới >= chỉ số cũ).
+* Tự động tính toán và xuất hóa đơn hàng tháng, ghi nhận thanh toán và thống kê doanh thu/công nợ.
 
-Ngành / Chuyên ngành: Công nghệ thông tin – Quản trị và An ninh mạng
+Phạm vi được thiết kế vừa vặn để nhóm hoàn thành, tích hợp và kiểm thử đúng tiến độ.
 
-Lớp: D19QTANM1 (Khóa học: 2024 – 2029)
+---
 
-Giảng viên hướng dẫn: ThS. Cấn Đức Điệp
+## 2. Công nghệ sử dụng
 
-STT	Họ và tên sinh viên	Mã sinh viên	Phân công chức năng  
-1	Nguyễn Đăng Khoa	24810320210	
-Nhóm chức năng nền tảng : 
-   - Quản lý Khu trọ (frmKhuTro)
+| Thành phần | Công nghệ |
+| :--- | :--- |
+| Ngôn ngữ | C# |
+| Giao diện | Windows Forms (WinForms) |
+| Nền tảng | .NET Framework (4.7.2+) |
+| Cơ sở dữ liệu | Microsoft SQL Server |
+| Công cụ quản trị DB | SQL Server Management Studio (SSMS) |
+| Kết nối DB | ADO.NET (`System.Data.SqlClient`) |
+| IDE | Visual Studio 2022 |
+| Quản lý mã nguồn | Git và GitHub |
 
-   - Quản lý Phòng trọ (frmPhongTro
+Tất cả thành viên dùng chung phiên bản Visual Studio và đồng bộ script SQL trong thư mục `SQL/` để tránh lỗi tương thích.
 
-   - Quản lý Người thuê (frmNguoiThue)
+---
 
+## 3. Phân công thành viên, phạm vi chức năng và danh sách file
 
-                          
+Dự án được chia cho 3 thành viên, bám sát 9 bảng trong cơ sở dữ liệu `QuanLyNhaTroThongMinh`. Mỗi thành viên chịu trách nhiệm xuyên suốt cả 4 tầng (GUI, BLL, DAL, DTO) cho phân hệ của mình.
 
-2	Nguyễn Hải Long	24810320154
-Nhóm chức năng nghiệp vụ vận hành : 
-   - Quản lý Hợp đồng thuê phòng (frmHopDong)
-     
-   - Quản lý Điện, Nước & Dịch vụ (frmDienNuocDichVu)
-  
-   - Quản lý Hóa đơn hàng tháng (frmHoaDon)
+| Thành viên | Họ và tên | Mã sinh viên | Vai trò chính | Nhánh Git |
+| :--- | :--- | :-: | :--- | :--- |
+| Thành viên 1 | Nguyễn Đăng Khoa | `24810320210` | Nhóm chức năng nền tảng (Khu trọ, Phòng trọ, Người thuê) | `feature/nen-tang` |
+| Thành viên 2 | Nguyễn Hải Long | `24810320154` | Nhóm nghiệp vụ vận hành (Hợp đồng, Điện nước & Dịch vụ, Hóa đơn) | `feature/nghiep-vu` |
+| Thành viên 3 | Nguyễn Khánh Đức | *Đang cập nhật* | Nhóm hệ thống & tài chính (Đăng nhập, Phân quyền, Thanh toán & Thống kê) | `feature/he-thong-thong-ke` |
 
-                                    
+### Thành viên 1: Nguyễn Đăng Khoa — Nhóm chức năng nền tảng (`feature/nen-tang`)
 
-                                  
+**Công việc đảm nhận:**
 
-3	Nguyễn Khánh Đức	Đang cập nhật	
-Nhóm chức năng hệ thống & tài chính : 
- - Đăng nhập & Phân quyền hệ thống (frmDangNhap, frmMain)
- 
- - Thanh toán & Thu tiền hóa đơn (frmThanhToanThongke)
+* Khởi tạo cấu trúc Solution 4 tầng (`GUI`, `BLL`, `DAL`, `DTO`) và lớp kết nối SQL Server (`DBConnection.cs`).
+* Xây dựng trọn bộ CRUD và tìm kiếm cho 3 phân hệ nền tảng: Khu trọ, Phòng trọ và Người thuê.
+* Thiết kế giao diện chuẩn WinForms Designer (`.Designer.cs`) cho 3 Form phụ trách.
 
- - Thống kê doanh thu & Báo cáo (frmThanhToanThongKe)
+| Form | Namespace / Thư mục | Bảng DB thao tác | Nghiệp vụ chính |
+| :--- | :--- | :--- | :--- |
+| `frmKhuTro` | `GUI` (`GUI/frmKhuTro.cs`) | `KhuTro` | Thêm, sửa, xóa, tìm kiếm thông tin khu trọ/tòa nhà, số tầng, trạng thái hoạt động |
+| `frmPhongTro` | `GUI` (`GUI/frmPhongTro.cs`) | `PhongTro`, `KhuTro` | Quản lý danh sách phòng theo khu, diện tích, giá niêm yết, số người tối đa và lọc trạng thái phòng |
+| `frmNguoiThue` | `GUI` (`GUI/frmNguoiThue.cs`) | `NguoiThue` | Lưu trữ hồ sơ cư dân, kiểm tra không trùng CCCD, SĐT, quê quán, ngày vào ở |
 
-                                      
+**Danh sách file phụ trách:**
+
+* **Solution & Database:** `QuanLyNhaTroThongMinh.sln`, `README.md`, `SQL/01_NenTang.sql`.
+* **DTO:** `DTO/KhuTroDTO.cs`, `DTO/PhongTroDTO.cs`, `DTO/NguoiThueDTO.cs`.
+* **DAL:** `DAL/DBConnection.cs`, `DAL/KhuTroDAL.cs`, `DAL/PhongTroDAL.cs`, `DAL/NguoiThueDAL.cs`.
+* **BLL:** `BLL/KhuTroBLL.cs`, `BLL/PhongTroBLL.cs`, `BLL/NguoiThueBLL.cs`.
+* **GUI:**
+  * `GUI/frmKhuTro.cs`, `frmKhuTro.Designer.cs`, `frmKhuTro.resx`
+  * `GUI/frmPhongTro.cs`, `frmPhongTro.Designer.cs`, `frmPhongTro.resx`
+  * `GUI/frmNguoiThue.cs`, `frmNguoiThue.Designer.cs`, `frmNguoiThue.resx`
+
+### Thành viên 2: Nguyễn Hải Long — Nhóm nghiệp vụ vận hành (`feature/nghiep-vu`)
+
+**Công việc đảm nhận:**
+
+* Xây dựng nghiệp vụ Hợp đồng thuê phòng đảm bảo đồng bộ trạng thái phòng (`Trống` <-> `Đang thuê`).
+* Xây dựng nghiệp vụ ghi chỉ số điện nước hàng tháng, quản lý bảng giá dịch vụ và tự động tổng hợp xuất hóa đơn.
+
+| Form | Namespace / Thư mục | Bảng DB thao tác | Nghiệp vụ chính |
+| :--- | :--- | :--- | :--- |
+| `frmHopDong` | `GUI` (`GUI/frmHopDong.cs`) | `HopDong`, `PhongTro`, `NguoiThue` | Lập hợp đồng mới (đổi phòng sang `Đang thuê`), theo dõi tiền cọc, giá thuê, thanh lý hợp đồng |
+| `frmDienNuocDichVu` | `GUI` (`GUI/frmDienNuocDichVu.cs`) | `DichVu`, `ChiSoDienNuoc` | Thiết lập đơn giá điện, nước, wifi, vệ sinh và ghi chỉ số điện/nước cũ – mới hàng tháng |
+| `frmHoaDon` | `GUI` (`GUI/frmHoaDon.cs`) | `HoaDon`, `HopDong`, `ChiSoDienNuoc`, `DichVu` | Tự động tổng hợp tiền phòng, điện, nước, dịch vụ và xuất hóa đơn chi tiết theo hợp đồng |
+
+**Danh sách file phụ trách:**
+
+* **Database:** `SQL/02_NghiepVu.sql`.
+* **DTO:** `DTO/HopDongDTO.cs`, `DTO/DichVuDTO.cs`, `DTO/ChiSoDienNuocDTO.cs`, `DTO/HoaDonDTO.cs`.
+* **DAL:** `DAL/HopDongDAL.cs`, `DAL/DichVuDAL.cs`, `DAL/ChiSoDienNuocDAL.cs`, `DAL/HoaDonDAL.cs`.
+* **BLL:** `BLL/HopDongBLL.cs`, `BLL/DichVuBLL.cs`, `BLL/ChiSoDienNuocBLL.cs`, `BLL/HoaDonBLL.cs`.
+* **GUI:**
+  * `GUI/frmHopDong.cs`, `frmHopDong.Designer.cs`, `frmHopDong.resx`
+  * `GUI/frmDienNuocDichVu.cs`, `frmDienNuocDichVu.Designer.cs`, `frmDienNuocDichVu.resx`
+  * `GUI/frmHoaDon.cs`, `frmHoaDon.Designer.cs`, `frmHoaDon.resx`
+
+### Thành viên 3: Nguyễn Khánh Đức — Nhóm hệ thống & tài chính (`feature/he-thong-thong-ke`)
+
+**Công việc đảm nhận:**
+
+* Xây dựng chức năng Đăng nhập, quản lý phiên làm việc (`Session`) và điều hướng phân quyền trên Màn hình chính (`frmMain`).
+* Xây dựng chức năng ghi nhận thanh toán hóa đơn và thống kê doanh thu, công nợ theo thời gian.
+
+| Form | Namespace / Thư mục | Bảng DB thao tác | Nghiệp vụ chính |
+| :--- | :--- | :--- | :--- |
+| `frmDangNhap` | `GUI` (`GUI/frmDangNhap.cs`) | `TaiKhoan` | Xác thực tài khoản đăng nhập, lưu phiên làm việc (`Session`) |
+| `frmMain` | `GUI` (`GUI/frmMain.cs`) | `TaiKhoan` | Màn hình chính, điều hướng sang toàn bộ Form nghiệp vụ, phân quyền `Admin` / `NhanVien`, đăng xuất |
+| `frmThanhToanThongKe` | `GUI` (`GUI/frmThanhToanThongKe.cs`) | `ThanhToan`, `HoaDon` | Ghi nhận phiếu thu tiền mặt/chuyển khoản, cập nhật hóa đơn sang `Đã thanh toán`, thống kê doanh thu |
+
+**Danh sách file phụ trách:**
+
+* **DTO:** `DTO/TaiKhoanDTO.cs`, `DTO/ThanhToanDTO.cs`, `DTO/Session.cs`.
+* **DAL:** `DAL/TaiKhoanDAL.cs`, `DAL/ThanhToanDAL.cs`.
+* **BLL:** `BLL/TaiKhoanBLL.cs`, `BLL/ThanhToanBLL.cs`.
+* **GUI:**
+  * `GUI/Program.cs`
+  * `GUI/frmDangNhap.cs`, `frmDangNhap.Designer.cs`, `frmDangNhap.resx`
+  * `GUI/frmMain.cs`, `frmMain.Designer.cs`, `frmMain.resx`
+  * `GUI/frmThanhToanThongKe.cs`, `frmThanhToanThongKe.Designer.cs`, `frmThanhToanThongKe.resx`
+
+Phân công trên là phân công chính. Các thành viên phối hợp khi chức năng của mình sử dụng dữ liệu do thành viên khác quản lý.
+
+---
+
+## 4. Cấu trúc Solution và thư mục
+
+```text
+QuanLyNhaTroThongMinh/
+├── QuanLyNhaTroThongMinh.sln
+├── .gitignore
+├── README.md
+│
+├── GUI/                             # Tầng giao diện người dùng (Presentation Layer)
+│   ├── Program.cs
+│   ├── frmDangNhap.cs
+│   ├── frmMain.cs
+│   ├── frmKhuTro.cs
+│   ├── frmPhongTro.cs
+│   ├── frmNguoiThue.cs
+│   ├── frmHopDong.cs
+│   ├── frmDienNuocDichVu.cs
+│   ├── frmHoaDon.cs
+│   └── frmThanhToanThongKe.cs
+│
+├── BLL/                             # Tầng xử lý nghiệp vụ (Business Logic Layer)
+│   ├── TaiKhoanBLL.cs
+│   ├── KhuTroBLL.cs
+│   ├── PhongTroBLL.cs
+│   ├── NguoiThueBLL.cs
+│   ├── HopDongBLL.cs
+│   ├── DichVuBLL.cs
+│   ├── ChiSoDienNuocBLL.cs
+│   ├── HoaDonBLL.cs
+│   └── ThanhToanBLL.cs
+│
+├── DAL/                             # Tầng truy xuất dữ liệu (Data Access Layer)
+│   ├── DBConnection.cs
+│   ├── TaiKhoanDAL.cs
+│   ├── KhuTroDAL.cs
+│   ├── PhongTroDAL.cs
+│   ├── NguoiThueDAL.cs
+│   ├── HopDongDAL.cs
+│   ├── DichVuDAL.cs
+│   ├── ChiSoDienNuocDAL.cs
+│   ├── HoaDonDAL.cs
+│   └── ThanhToanDAL.cs
+│
+├── DTO/                             # Tầng đối tượng truyền dữ liệu (Data Transfer Object)
+│   ├── Session.cs
+│   ├── TaiKhoanDTO.cs
+│   ├── KhuTroDTO.cs
+│   ├── PhongTroDTO.cs
+│   ├── NguoiThueDTO.cs
+│   ├── HopDongDTO.cs
+│   ├── DichVuDTO.cs
+│   ├── ChiSoDienNuocDTO.cs
+│   ├── HoaDonDTO.cs
+│   └── ThanhToanDTO.cs
+│
+└── SQL/                             # Kịch bản SQL Server & dữ liệu mẫu
+    ├── database.sql
+    ├── 01_NenTang.sql
+    └── 02_NghiepVu.sql
+```
+
+Mỗi Form gồm 3 file nằm cùng thư mục:
+
+| File | Nội dung |
+| :--- | :--- |
+| `frmXxx.cs` | Code xử lý sự kiện, gọi `BLL` |
+| `frmXxx.Designer.cs` | Code giao diện do Visual Studio sinh khi kéo thả control |
+| `frmXxx.resx` | Tài nguyên của Form (ảnh, icon...) |
+
+**Ý nghĩa các tầng:**
+
+* **GUI (Presentation):** hiển thị Form, nhận thao tác người dùng và gọi `BLL`.
+* **BLL (Business Logic):** kiểm tra dữ liệu và xử lý quy tắc nghiệp vụ.
+* **DAL (Data Access):** thực hiện truy vấn SQL Server thông qua `DBConnection`.
+* **DTO (Data Transfer Object):** các lớp đối tượng truyền dữ liệu giữa các tầng, khớp với các cột trong bảng cơ sở dữ liệu.
+
+**Quan hệ tham chiếu project:**
+
+```text
+GUI -> BLL
+GUI -> DTO
+BLL -> DAL
+BLL -> DTO
+DAL -> DTO
+```
+
+Không để `GUI` truy vấn SQL trực tiếp. Không đẩy mật khẩu SQL Server thật lên GitHub.
+
+---
+
+## 5. Cơ sở dữ liệu dùng chung
+
+Cả nhóm sử dụng một database SQL Server tên `QuanLyNhaTroThongMinh` được khởi tạo từ các kịch bản trong thư mục `SQL/`.
+
+| STT | Bảng | Vai trò chính |
+| :-: | :--- | :--- |
+| 1 | `KhuTro` | Lưu thông tin các tòa nhà/khu trọ |
+| 2 | `PhongTro` | Lưu thông tin phòng theo từng khu trọ, giá thuê và trạng thái |
+| 3 | `NguoiThue` | Lưu hồ sơ cư dân, CCCD, số điện thoại, quê quán |
+| 4 | `HopDong` | Lưu hợp đồng thuê phòng, tiền cọc, thời hạn thuê |
+| 5 | `DichVu` | Lưu bảng đơn giá dịch vụ (điện, nước, wifi, vệ sinh...) |
+| 6 | `ChiSoDienNuoc` | Lưu chỉ số điện cũ/mới, nước cũ/mới theo tháng |
+| 7 | `HoaDon` | Lưu hóa đơn tiền phòng, điện, nước, dịch vụ hàng tháng |
+| 8 | `TaiKhoan` | Lưu tài khoản đăng nhập và vai trò (`Admin` / `NhanVien`) |
+| 9 | `ThanhToan` | Lưu lịch sử phiếu thu tiền mặt hoặc chuyển khoản |
+
+**Tạo database & Kết nối SQL Server:**
+
+1. Mở **SQL Server Management Studio (SSMS)**, kết nối vào Server cục bộ.
+2. Mở và chạy lần lượt các file script SQL trong thư mục `SQL/` bằng nút **Execute (F5)**.
+3. Mở file `DAL/DBConnection.cs` hoặc `App.config` trong Visual Studio và cập nhật tên `Server` / `Data Source` cho khớp với máy cá nhân (ví dụ: `DESKTOP-ABC\SQLEXPRESS` hoặc `.`).
+
+---
+
+## 6. Quy trình nghiệp vụ cần thống nhất
+
+### Lập hợp đồng & Trả phòng
+
+1. Chọn phòng có trạng thái `Trống` và người thuê tương ứng.
+2. Nhập giá thuê thỏa thuận, tiền cọc và thời hạn hợp đồng.
+3. Khi lưu hợp đồng mới, hệ thống tự động chuyển trạng thái phòng sang `Đang thuê`.
+4. Khi thanh lý hợp đồng, hệ thống tự động trả trạng thái phòng về `Trống`.
+
+### Chốt điện nước & Xuất hóa đơn
+
+1. Chọn phòng/hợp đồng và nhập chỉ số điện mới, nước mới của tháng (bắt buộc **chỉ số mới >= chỉ số cũ**).
+2. Hệ thống tự động lấy đơn giá từ bảng `DichVu`, cộng tiền phòng và phí dịch vụ để xuất hóa đơn ở trạng thái `Chưa thanh toán`.
+3. Khi ghi nhận phiếu thu (`ThanhToan`), hệ thống tự động cập nhật trạng thái hóa đơn sang `Đã thanh toán`.
+
+---
+
+## 7. Quy ước Git và GitHub
+
+```text
+main
+└── develop
+    ├── feature/nen-tang
+    ├── feature/nghiep-vu
+    └── feature/he-thong-thong-ke
+```
+
+* `main`: phiên bản ổn định, dùng để bàn giao/demo.
+* `develop`: nhánh tích hợp chức năng.
+* `feature/...`: nhánh làm việc riêng của từng thành viên.
+
+**Lần đầu lấy project:**
+
+```bash
+git clone [https://github.com/](https://github.com/)<username>/QuanLyNhaTroThongMinh.git
+cd QuanLyNhaTroThongMinh
+```
+
+**Lưu và đẩy code lên nhánh cá nhân:**
+
+```bash
+git status
+git add .
+git commit -m "Add feature description"
+git push -u origin feature/ten-nhanh
+```
+
+**Quy tắc làm việc nhóm:**
+
+* Không push trực tiếp lên `main`.
+* Không tự ý merge khi chưa review.
+* Không cùng sửa một Form hoặc một file cấu hình nếu chưa trao đổi.
+* Không commit thư mục build (`bin/`, `obj/`, `.vs/`).
+
+---
+
+## 8. Quy ước code
+
+* Dùng `PascalCase` cho class, method, property: `PhongTroBLL`, `GetAll()`, `MaPhong`.
+* Tên lớp tầng nghiệp vụ kết thúc bằng `BLL`: `PhongTroBLL`.
+* Tên lớp truy cập dữ liệu kết thúc bằng `DAL`: `PhongTroDAL`.
+* Tên lớp dữ liệu kết thúc bằng `DTO`: `PhongTroDTO`.
+* Dùng **parameterized query (`SqlParameter`)**, không nối chuỗi trực tiếp để tạo câu SQL từ dữ liệu người dùng.
+* Kiểm tra dữ liệu đầu vào và hiển thị thông báo lỗi rõ ràng.
+
+---
+
+## 9. Checklist trước khi hoàn thành
+
+**Môi trường & Database:**
+
+* Cả 3 máy cài Visual Studio 2022 (workload *.NET desktop development*) và SQL Server / SSMS.
+* Clone được repository và mở được Solution.
+* Chạy thành công script tạo database `QuanLyNhaTroThongMinh` và dữ liệu mẫu.
+* Cập nhật đúng `Server` / `Data Source` trong `DAL/DBConnection.cs` hoặc `App.config` và kết nối thành công.
+
+**Chức năng & Tích hợp:**
+
+* Đăng nhập đúng/sai và phân quyền theo vai trò (`Admin` / `NhanVien`).
+* CRUD Khu trọ, Phòng trọ, Người thuê và kiểm tra trùng CCCD.
+* Lập/thanh lý hợp đồng tự động cập nhật trạng thái phòng.
+* Chốt chỉ số điện nước chặn nhập chỉ số mới nhỏ hơn chỉ số cũ.
+* Xuất hóa đơn, ghi nhận thanh toán và thống kê doanh thu/công nợ chính xác.
+* Tất cả Form mở được từ `frmMain`, không có lỗi build.
+
+---
+
+## 10. Hướng dẫn chạy dự án
+
+1. Cài **Visual Studio 2022** và workload **.NET desktop development**.
+2. Cài **Microsoft SQL Server** và **SQL Server Management Studio (SSMS)**.
+3. Clone repository về máy.
+4. Chạy các file SQL trong thư mục `SQL/` bằng SSMS.
+5. Mở file `.sln` bằng Visual Studio.
+6. Sửa tên `Server` trong `DAL/DBConnection.cs` hoặc `App.config` cho khớp với máy cá nhân.
+7. Chuột phải vào project `GUI` → chọn **Set as Startup Project**.
+8. Build Solution (`Ctrl + Shift + B`) và nhấn `F5` để chạy ứng dụng.
+
+### Tài khoản đăng nhập mẫu
+
+| Tên đăng nhập | Mật khẩu | Vai trò | Quyền hạn |
+| :--- | :--- | :--- | :--- |
+| `admin` | *Theo script SQL* | `Admin` (Chủ trọ) | Toàn quyền quản trị hệ thống |
+| `nhanvien` | *Theo script SQL* | `NhanVien` | Quản lý vận hành theo phân quyền |                                  
 
 
 
